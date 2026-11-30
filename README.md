@@ -2,7 +2,7 @@
 
 A Hindi-first, voice-enabled medicine diary and daily planner for seniors and families in India.
 
-**[Download the signed Android prototype (v1.9)](https://github.com/parthsmart/jeevanswar-dawai-dost/releases/download/v1.9/JeevanSwar-1.9.apk)**
+**[Download the signed Android prototype (v1.9)](https://github.com/parthsmart/jeevanswar/releases/download/v1.9/JeevanSwar-1.9.apk)**
 
 ## Start the submission
 
@@ -28,4 +28,5 @@ Use Node.js 22.12 or later. Run `npm ci`, then `npm run dev`. To enable Gemini, 
 Run `npm test` for the model tests. Run `npm run build` and `npm run preview` to try the production web build. Deploy over HTTPS for PWA and microphone support. The generated worker in `dist/server/index.js` serves assets and the Gemini endpoint.
 
 The Android WebView wrapper and native bridge are under `android/`. The signed installable APK is attached to the release.
+
 

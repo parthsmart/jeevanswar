@@ -7,11 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Start the submitted code without secrets
         run: |
           test ! -e .env
-          docker compose up --build -d
+          docker compose up --build --wait --wait-timeout 90
           curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3000/ -o /tmp/index.html
       - name: Verify the rendered home screen and optional AI response
         run: |
@@ -24,3 +24,4 @@ jobs:
         run: docker compose logs
       - if: always()
         run: docker compose down
+
