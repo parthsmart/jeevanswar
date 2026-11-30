@@ -1,8 +1,8 @@
-# Dawai Dost by JeevanSwar
+# JeevanSwar
 
 A Hindi-first, voice-enabled medicine diary and daily planner for seniors and families in India.
 
-**[Download the signed Android prototype (v1.8)](https://github.com/parthsmart/jeevanswar-dawai-dost/releases/download/v1.8/Dawai-Dost-1.8.apk)**
+**[Download the signed Android prototype (v1.9)](https://github.com/parthsmart/jeevanswar-dawai-dost/releases/download/v1.9/JeevanSwar-1.9.apk)**
 
 ## Try the prototype
 

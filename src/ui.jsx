@@ -93,7 +93,7 @@ export function Modal({ title, close, children, full = false }) {
     </dialog>
   );
 }
-export const disclaimer = "Dawai Dost is a reminder tool, not medical advice.";
+export const disclaimer = "JeevanSwar is a reminder tool, not medical advice.";
 export const finalLine = "Apne doctor se poochhein agar koi doubt ho.";
 export async function gemini(task, lang, data) {
   const r = await fetch("/api/gemini", {

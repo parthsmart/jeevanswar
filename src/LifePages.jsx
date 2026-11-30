@@ -226,7 +226,7 @@ export function VoiceReview({ctx,auto}) {
   const scheduled=rows(ctx.db,ctx.date);
   const valid=a=>a.type==="vitals"?validVital(a):a.type==="plan"?validPlan(a)&&(!a.moving||!!a.id):medicineAction(a)?
     ctx.db.medicines.some(m=>m.id===a.medicineId)&&(a.type==="stock"?/^\d+$/.test(a.text)&&Number.isSafeInteger(+a.text):scheduled.some(r=>r.m.id===a.medicineId&&r.time===a.time)):a.text.trim();
-  return <Modal title={label(ctx,"बोलकर बताएं","Tell Dawai Dost")} close={ctx.close}>
+  return <Modal title={label(ctx,"बोलकर बताएं","Tell JeevanSwar")} close={ctx.close}>
     <label>{label(ctx,"एक साथ कई बातें बताएं","Tell us several things at once")}<textarea value={text} onChange={e=>{T(e.target.value);A(null)}} placeholder={voiceExamples[ctx.lang]}/></label>
     <div className="buttons"><button onClick={()=>ctx.listen(onText)}><Mic/>{label(ctx,"बोलें","Speak")}</button><button className="primary" disabled={!text.trim()} onClick={()=>onText(text)}>{label(ctx,"काम जाँचें","Review actions")}</button><button onClick={()=>onText(voiceExamples[ctx.lang])}>{label(ctx,"डेमो वाक्य आज़माएँ","Try demo sentence")}</button></div>
     <p role="status">{ctx.voice}</p>

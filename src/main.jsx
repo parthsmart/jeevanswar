@@ -281,8 +281,8 @@ function App() {
         ?.getRegistration()
         .then((reg) =>
           reg
-            ? reg.showNotification("Dawai Dost", opts)
-            : new Notification("Dawai Dost", opts),
+            ? reg.showNotification("JeevanSwar", opts)
+            : new Notification("JeevanSwar", opts),
         )
         .catch(() => {});
     }
@@ -453,8 +453,8 @@ function App() {
             }}
           >
             <img src="/favicon.png" alt="" />
-            <strong>Dawai Dost</strong>
-            <span>याद</span>
+            <strong>JeevanSwar</strong>
+            <span>जीवनस्वर</span>
           </a>
           <div className="headtools"><button className="settings-shortcut" aria-label={labels.settings} onClick={()=>go("settings")}><Settings2 size={20}/></button>
             <div className="toggle">
@@ -896,7 +896,7 @@ function App() {
       {reminder && (
         <Modal
           full
-          title={demo ? "Demo · Dawai Dost" : "Dawai Dost"}
+          title={demo ? "Demo · JeevanSwar" : "JeevanSwar"}
           close={() => {
             R(null);
             stop();
@@ -1055,7 +1055,7 @@ function SettingsView({ ctx, settings, install, I, notice }) {
         >
           {t(
             "ऐप इंस्टॉल करें",
-            "Install Dawai Dost",
+            "Install JeevanSwar",
             "अ‍ॅप स्थापित करा",
             "செயலியை நிறுவு",
           )}
