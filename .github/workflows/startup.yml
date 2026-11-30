@@ -1,0 +1,26 @@
+name: Prototype startup
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the submitted code without secrets
+        run: |
+          test ! -e .env
+          docker compose up --build -d
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3000/ -o /tmp/index.html
+      - name: Verify the rendered home screen and optional AI response
+        run: |
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=3000 --dump-dom http://localhost:3000/ > /tmp/home.html
+          grep -q 'नमस्ते, अम्मा' /tmp/home.html
+          grep -q 'JeevanSwar' /tmp/home.html
+          test "$(curl -s -o /tmp/api.json -w '%{http_code}' -X POST http://localhost:3000/api/gemini)" = 503
+          grep -q 'Gemini key is not configured' /tmp/api.json
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down
